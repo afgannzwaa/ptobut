@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fullstack Vibe Coding - Premium Interactive Photo Booth Studio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Luxury Dark & White Glassmorphism Palette */
+            --canvas-bg: #030407;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-bg-hover: rgba(255, 255, 255, 0.07);
+            --glass-border: rgba(255, 255, 255, 0.05);
+            --glass-border-glow: rgba(255, 255, 255, 0.15);
+            
+            /* Accents Mono & Minimalist */
+            --accent-white: #ffffff;
+            --accent-gray: #e4e6eb;
+            --accent-muted-dark: #121318;
+            
+            /* Typography */
+            --text-primary: #f5f6fa;
+            --text-secondary: #a0a5b5;
+            --text-muted: #525866;
+            
+            /* Font Stacking */
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'Space Grotesk', sans-serif;
+            --font-retro: 'Courier Prime', monospace;
+            
+            /* Radius & Performance Motion Mechanics */
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --transition-smooth: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease, background-color 0.3s ease, box-shadow 0.4s ease, border-color 0.3s ease;
+            --transition-fast: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Reset Global */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+            background-color: var(--canvas-bg);
+        }
+
+        body {
+            background-color: var(--canvas-bg);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            overflow-x: hidden;
+            letter-spacing: -0.01em;
+        }
+
+        /* Background Canvas Ambient Engine */
+        .glass-backdrop-wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            background: radial-gradient(circle at 50% 50%, #0d0f17 0%, #030407 100%);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .animated-fluid-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(160px);
+            opacity: 0.12;
+            z-index: 1;
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        .orb-purple {
+            width: 500px;
+            height: 500px;
+            background: #ffffff;
+            top: -5%;
+            left: -5%;
+            animation: gerakOrbA 20s infinite alternate ease-in-out;
+        }
+
+        .orb-cyan {
+            width: 600px;
+            height: 600px;
+            background: #787d8a;
+            bottom: -10%;
+            right: -5%;
+            animation: gerakOrbB 25s infinite alternate ease-in-out;
+        }
+
+        @keyframes gerakOrbA {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(100px, 50px) scale(1.1); }
+        }
+
+        @keyframes gerakOrbB {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-100px, -60px) scale(1.15); }
+        }
+
+        /* Utility Helpers */
+        .hidden { display: none !important; }
+        
+        /* Smooth Entrance Animations */
+        .animate-fade-in-up {
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Landing Area */
+        .portfolio-landing-hero {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-glow-statement {
+            text-align: center;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .neon-text-white {
+            font-size: 4.5rem;
+            font-weight: 800;
+            font-family: var(--font-mono);
+            color: var(--accent-white);
+            text-transform: uppercase;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .neon-text-red {
+            font-size: 2.2rem;
+            font-weight: 400;
+            font-family: var(--font-sans);
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            margin-bottom: 30px;
+        }
+
+        .hero-subtitle-flux {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 550px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* Indicator Scroll */
+        .scroll-down-indicator {
+            margin-top: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-family: var(--font-mono);
+            letter-spacing: 0.05em;
+        }
+
+        .mouse-wheel {
+            width: 20px;
+            height: 34px;
+            border: 1.5px solid var(--text-muted);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .mouse-wheel::before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 8px;
+            background-color: var(--accent-white);
+            border-radius: 2px;
+            animation: scrollRoda 2s infinite;
+        }
+
+        @keyframes scrollRoda {
+            0% { top: 6px; opacity: 1; }
+            100% { top: 18px; opacity: 0; }
+        }
+
+        /* Pricing Area */
+        .pricing-glass-structure {
+            width: 100%;
+            padding: 80px 0 20px 0;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .pricing-tag {
+            font-size: 0.75rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            padding: 6px 16px;
+            border-radius: 30px;
+            text-transform: uppercase;
+        }
+
+        .pricing-main-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+            color: var(--accent-white);
+        }
+
+        .pricing-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        .pricing-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        /* High Quality Glass Cards */
+        .glass-price-card {
+            position: relative;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(140%);
+            -webkit-backdrop-filter: blur(20px) saturate(140%);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+            transition: var(--transition-smooth);
+            will-change: transform, box-shadow;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .glass-price-card.reveal-active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-price-card.featured {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--glass-border-glow);
+            box-shadow: 0 30px 50px rgba(255, 255, 255, 0.02);
+        }
+
+        .badge-popular {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--accent-white);
+            color: var(--canvas-bg);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.03em;
+        }
+
+        /* Reactive Hover State */
+        .glass-price-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--glass-border-glow);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .price-header-node {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .tier-name {
+            font-size: 0.8rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            color: var(--text-secondary);
+            letter-spacing: 0.1em;
+        }
+
+        .price-amount-display {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            margin-top: 10px;
+        }
+
+        .price-amount-display .currency {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 4px;
+        }
+
+        .price-amount-display .amount {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--accent-white);
+        }
+
+        .price-features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 20px;
+        }
+
+        .feature-item {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Reactive Smooth Buttons */
+        .btn-purchase-glass {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: var(--font-sans);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            will-change: transform;
+        }
+
+        .btn-purchase-glass:hover {
+            background: var(--accent-white);
+            color: var(--canvas-bg);
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.1);
+        }
+
+        .featured .btn-purchase-glass {
+            background: var(--accent-white);
+            color: var(--canvas-bg);
+            border: none;
+        }
+
+        .featured .btn-purchase-glass:hover {
+            background: var(--accent-gray);
+            box-shadow: 0 12px 30px rgba(255, 255, 255, 0.15);
+        }
+
+        /* Core Application Workspace Layout */
+        .main-application-layer {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 30px 24px;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            animation: fadeInStudio 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeInStudio {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .app-glass-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px) saturate(150%);
+            -webkit-backdrop-filter: blur(30px) saturate(150%);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            width: 100%;
+            padding: 35px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        .studio-navigation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 20px;
+        }
+
+        .studio-logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .studio-logo-indicator {
+            position: relative;
+            width: 12px;
+            height: 12px;
+        }
+
+        .pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: var(--accent-white);
+            border-radius: 50%;
+            animation: ringPulseEngine 2s infinite ease-out;
+        }
+
+        .core-dot {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 6px;
+            height: 6px;
+            background-color: var(--accent-white);
+            border-radius: 50%;
+        }
+
+        @keyframes ringPulseEngine {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+
+        .studio-logo-text h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            letter-spacing: 0.02em;
+        }
+
+        .badge-edition {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--canvas-bg);
+            background: var(--accent-white);
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .btn-nav-back {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            padding: 10px 18px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 600;
+            font-family: var(--font-sans);
+            transition: var(--transition-fast);
+        }
+
+        .btn-nav-back:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.25);
+            transform: scale(1.02);
+        }
+
+        /* Workspace Core Grid */
+        .studio-workspace-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        /* Viewport Left Column */
+        .studio-viewport-card {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: inset 0 4px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .viewport-header-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .status-badge-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            font-family: var(--font-mono);
+            color: var(--text-muted);
+        }
+
+        .status-badge-container.live { color: var(--text-primary); }
+        .live-dot-blink { width: 6px; height: 6px; background-color: var(--text-muted); border-radius: 50%; }
+        .status-badge-container.live .live-dot-blink {
+            background-color: var(--accent-white);
+            animation: blinkActiveEngine 1s infinite alternate;
+        }
+
+        @keyframes blinkActiveEngine {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        .resolution-counter {
+            font-size: 0.75rem;
+            font-family: var(--font-mono);
+            color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .studio-media-screen-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 100%; /* Lock Aspect Ratio 1:1 */
+            background: #06070a;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .camera-feed {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            will-change: filter;
+        }
+
+        .mirror-mode { transform: scaleX(-1); }
+
+        /* Fine Grade Filters */
+        .filter-normal { filter: none; }
+        .filter-retro { filter: sepia(0.4) contrast(1.05) brightness(0.95); }
+        .filter-noir { filter: grayscale(1) contrast(1.2); }
+        .filter-warm { filter: sepia(0.15) saturate(1.2) brightness(0.98); }
+        .filter-cyber { filter: contrast(1.1) brightness(0.9) saturate(1.3); }
+        .filter-faded { filter: contrast(0.9) brightness(1.02) saturate(0.8); }
+
+        .studio-flash-overlay-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 10;
+            transition: opacity 0.08s ease;
+        }
+
+        .studio-countdown-overlay-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9;
+        }
+
+        .studio-countdown-digit {
+            font-size: 7rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            color: var(--accent-white);
+        }
+
+        .studio-grid-guide-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.15;
+            z-index: 3;
+        }
+
+        .guide-line { position: absolute; background-color: #ffffff; }
+        .horiz-line-1 { top: 33.33%; width: 100%; height: 1px; }
+        .horiz-line-2 { top: 66.66%; width: 100%; height: 1px; }
+        .vert-line-1 { left: 33.33%; height: 100%; width: 1px; }
+        .vert-line-2 { left: 66.66%; height: 100%; width: 1px; }
+
+        .studio-system-banner-alert {
+            margin-top: 16px;
+            background: rgba(255, 255, 255, 0.01);
+            border-left: 2px solid var(--accent-white);
+            padding: 10px 16px;
+            border-radius: 4px;
+        }
+
+        .banner-text-message { font-size: 0.85rem; color: var(--text-secondary); }
+
+        .studio-capture-control-bar {
+            margin-top: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .timer-config-input-group { display: flex; align-items: center; gap: 10px; }
+        .control-label { font-size: 0.8rem; color: var(--text-secondary); font-weight: 600; font-family: var(--font-mono); }
+
+        .glass-dropdown-select {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            outline: none;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            transition: var(--transition-fast);
+        }
+
+        .glass-dropdown-select:focus { border-color: var(--glass-border-glow); }
+
+        .btn-core-trigger {
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-smooth);
+            will-change: transform;
+        }
+
+        .btn-capture-action {
+            background: var(--accent-white);
+            color: var(--canvas-bg);
+        }
+        .btn-capture-action:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.15);
+        }
+        .btn-capture-action:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        .btn-retake-action {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .btn-retake-action:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.1); }
+
+        /* Configuration Panel Right Column */
+        .studio-column-right {
+            position: relative;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            min-height: 550px;
+        }
+
+        .editor-lock-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(3, 4, 7, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: var(--radius-lg);
+            z-index: 50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            transition: opacity 0.4s ease;
+        }
+
+        .lock-card-message { text-align: center; max-width: 320px; }
+        .lock-icon-animation { font-size: 2.5rem; margin-bottom: 16px; opacity: 0.7; }
+        .lock-card-message h4 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+        .lock-card-message p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; }
+
+        .editor-tabs-navigation-bar {
+            display: flex;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4px;
+            border-radius: var(--radius-md);
+            gap: 4px;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 60;
+        }
+
+        .editor-tab-link {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 10px 6px;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: calc(var(--radius-md) - 4px);
+            transition: var(--transition-fast);
+        }
+        .editor-tab-link:hover { color: var(--text-primary); }
+        .editor-tab-link.active { background: rgba(255, 255, 255, 0.06); color: var(--text-primary); }
+
+        .editor-tab-content-panel { display: none; }
+        .editor-tab-content-panel.active { display: block; animation: tabOpenAnim 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes tabOpenAnim { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        .panel-section-main-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+        .panel-section-subtitle { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 20px; }
+
+        .filter-options-masonry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+        
+        .filter-preset-card {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: var(--radius-md);
+            padding: 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: var(--transition-fast);
+        }
+        .filter-preset-card:hover { border-color: rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.01); }
+        .filter-preset-card.active { background: rgba(255, 255, 255, 0.05); border-color: var(--accent-white); }
+        
+        .filter-mini-thumb {
+            width: 100%;
+            padding-top: 75%;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            background: linear-gradient(45deg, #0d0f14, #181b24);
+        }
+        .filter-title-label { font-size: 0.75rem; font-weight: 600; font-family: var(--font-mono); }
+
+        .manual-adjustment-sliders-block { border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 20px; }
+        .block-inner-title { font-size: 0.85rem; font-family: var(--font-mono); color: var(--text-secondary); margin-bottom: 14px; }
+        .slider-control-item { margin-bottom: 14px; }
+        .slider-label-row { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 6px; color: var(--text-secondary); }
+        .slider-value-badge { color: var(--text-primary); font-family: var(--font-mono); font-weight: 600; }
+        
+        .glass-input-range { -webkit-appearance: none; width: 100%; height: 4px; background: rgba(255, 255, 255, 0.08); border-radius: 6px; outline: none; }
+        .glass-input-range::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 14px; height: 14px; background-color: var(--accent-white); border-radius: 50%; cursor: pointer; transition: transform 0.1s ease;
+        }
+        .glass-input-range::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+        .frame-style-options-stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+        .frame-item-card {
+            display: flex; align-items: center; gap: 14px; background: rgba(0, 0, 0, 0.15); border: 1px solid rgba(255, 255, 255, 0.03); border-radius: var(--radius-md); padding: 12px; cursor: pointer; transition: var(--transition-fast);
+        }
+        .frame-item-card:hover { background: rgba(255, 255, 255, 0.01); border-color: rgba(255, 255, 255, 0.1); }
+        .frame-item-card.active { border-color: var(--accent-white); background: rgba(255, 255, 255, 0.03); }
+        
+        .frame-shape-sample { width: 36px; height: 36px; background-color: #ffffff; border-radius: 3px; flex-shrink: 0; }
+        .sample-polaroid { border-bottom: 8px solid #ffffff; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05); }
+        .sample-modern { border-bottom: 3px solid #ffffff; }
+        .sample-cyber { border: 1.5px solid #ffffff; background-color: #06070a; }
+        
+        .frame-text-meta .frame-headline { display: block; font-size: 0.85rem; font-weight: 600; }
+        .frame-text-meta .frame-subline { font-size: 0.75rem; color: var(--text-secondary); }
+
+        .palette-swatch-flex-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .swatch-node { width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 1.5px solid rgba(0, 0, 0, 0.4); transition: var(--transition-fast); }
+        .swatch-node.active { box-shadow: 0 0 0 1.5px var(--accent-white); }
+        
+        .swatch-node-custom-input { display: flex; align-items: center; gap: 8px; background: rgba(0, 0, 0, 0.2); padding: 4px 12px 4px 6px; border-radius: 20px; font-size: 0.75rem; font-family: var(--font-mono); cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.05); }
+        .swatch-node-custom-input input[type="color"] { -webkit-appearance: none; border: none; width: 18px; height: 18px; border-radius: 50%; background: transparent; cursor: pointer; }
+        .swatch-node-custom-input input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+        .swatch-node-custom-input input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
+
+        .input-text-container input[type="text"] {
+            width: 100%; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.08); color: var(--text-primary); padding: 12px 14px; border-radius: var(--radius-sm); outline: none; font-family: var(--font-sans); font-size: 0.9rem; margin-top: 8px; transition: var(--transition-fast);
+        }
+        .input-text-container input[type="text"]:focus { border-color: var(--glass-border-glow); }
+        .counter-label-wrapper { text-align: right; margin-top: 6px; }
+        .counter-text { font-size: 0.7rem; color: var(--text-muted); }
+
+        .font-selection-vertical-list { display: flex; flex-direction: column; gap: 8px; }
+        .font-row-card { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: rgba(0, 0, 0, 0.15); border: 1px solid rgba(255, 255, 255, 0.03); border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition-fast); }
+        .font-row-card:hover { border-color: rgba(255, 255, 255, 0.1); }
+        .font-row-card.active { border-color: var(--accent-white); background: rgba(255, 255, 255, 0.02); }
+        
+        .font-sample-preview { font-size: 0.85rem; font-weight: bold; width: 40px; height: 28px; background: rgba(255, 255, 255, 0.05); border-radius: 4px; display: flex; justify-content: center; align-items: center; color: var(--text-primary); }
+        .font-style-typewriter { font-family: var(--font-retro); }
+        .font-style-cyber { font-family: var(--font-mono); }
+        .font-style-modern { font-family: var(--font-sans); }
+        .font-title-name { font-size: 0.85rem; }
+
+        /* Output Viewport Area */
+        .studio-output-preview-section { margin-top: 40px; border-top: 1px dashed rgba(255, 255, 255, 0.08); padding-top: 40px; animation: fadeInUp 0.8s ease forwards; }
+        .fancy-section-divider { display: flex; align-items: center; gap: 16px; margin-bottom: 30px; }
+        .decor-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent); }
+        .decor-title { font-size: 1rem; font-family: var(--font-mono); letter-spacing: 0.1em; color: var(--text-secondary); }
+
+        .output-preview-workspace-layout { display: flex; justify-content: center; align-items: flex-start; gap: 40px; background: rgba(0, 0, 0, 0.15); border-radius: var(--radius-lg); padding: 40px; border: 1px solid rgba(255, 255, 255, 0.02); }
+        .strip-render-frame-container { flex-shrink: 0; }
+        
+        /* Premium Premium Quality Physical-look Strip */
+        .studio-3strip-card-visual {
+            width: 240px; background-color: #ffffff; padding: 16px 16px 50px 16px; box-shadow: 0 30px 60px rgba(0,0,0,0.8); display: flex; flex-direction: column; gap: 12px; transition: var(--transition-smooth);
+        }
+        .strip-photo-item { width: 100%; padding-top: 100%; position: relative; background-color: #050608; overflow: hidden; }
+        .img-strip-node { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; will-change: filter; }
+        .strip-card-caption-text-node { text-align: center; font-size: 0.85rem; font-weight: 700; color: #111111; word-break: break-word; margin-top: 4px; min-height: 20px; font-family: var(--font-retro); letter-spacing: 0px; }
+
+        .export-management-card-glass { flex: 1; background: rgba(255, 255, 255, 0.01); border: 1px solid rgba(255, 255, 255, 0.04); border-radius: var(--radius-lg); padding: 30px; }
+        .export-card-title { font-size: 1.35rem; font-weight: 700; margin-bottom: 10px; }
+        .export-card-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px; }
+        .export-buttons-interaction-stack { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+        
+        .btn-action-export { width: 100%; padding: 14px; border: none; border-radius: var(--radius-md); font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; transition: var(--transition-smooth); will-change: transform; }
+        .btn-download-color { background: var(--accent-white); color: var(--canvas-bg); }
+        .btn-download-color:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 255, 255, 0.15); }
+        .btn-share-color { background: transparent; color: var(--text-primary); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .btn-share-color:hover { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.2); transform: translateY(-2px); }
+
+        .event-tip-notice-box { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.04); padding: 16px; border-radius: var(--radius-md); }
+        .notice-paragraph { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
+
+        /* History Local Film Module */
+        .studio-gallery-footer-section { margin-top: 40px; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 24px; }
+        .gallery-title-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .gallery-main-title-label { font-size: 1rem; font-weight: 600; font-family: var(--font-mono); color: var(--text-secondary); }
+        .btn-clear-all-gallery { background: transparent; border: none; color: #ff5252; font-size: 0.8rem; font-weight: 600; cursor: pointer; padding: 4px 8px; border-radius: 4px; transition: var(--transition-fast); }
+        .btn-clear-all-gallery:hover { background: rgba(255, 82, 82, 0.08); }
+
+        .gallery-horizontal-scroll-track { display: flex; gap: 14px; overflow-x: auto; padding: 8px 2px 20px 2px; scroll-snap-type: x mandatory; }
+        .gallery-horizontal-scroll-track::-webkit-scrollbar { height: 4px; }
+        .gallery-horizontal-scroll-track::-webkit-scrollbar-track { background: transparent; }
+        .gallery-horizontal-scroll-track::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.08); border-radius: 10px; }
+        .gallery-horizontal-scroll-track::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.15); }
+        
+        .gallery-state-empty { width: 100%; text-align: center; padding: 30px 0; background: rgba(0, 0, 0, 0.1); border: 1px dashed rgba(255, 255, 255, 0.04); border-radius: var(--radius-md); }
+        .empty-state-message { font-size: 0.8rem; color: var(--text-muted); }
+
+        .gallery-item-node-card { scroll-snap-align: start; flex-shrink: 0; width: 80px; height: 160px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 6px; overflow: hidden; cursor: pointer; transition: var(--transition-smooth); will-change: transform; }
+        .gallery-item-node-card:hover { transform: translateY(-4px); border-color: var(--glass-border-glow); box-shadow: 0 10px 20px rgba(0,0,0,0.4); }
+        .gallery-item-node-card img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Responsive Layout Engine Custom Adaptations */
+        @media (max-width: 1024px) {
+            .neon-text-white { font-size: 3.2rem; }
+            .neon-text-red { font-size: 1.8rem; }
+            .studio-workspace-grid { grid-template-columns: 1fr; gap: 24px; }
+            .output-preview-workspace-layout { flex-direction: column; align-items: center; gap: 30px; padding: 24px; }
+            .pricing-cards-grid { grid-template-columns: 1fr; gap: 20px; max-width: 450px; margin: 0 auto; width: 100%; }
+        }
+
+        @media (max-width: 600px) {
+            .neon-text-white { font-size: 2.2rem; }
+            .neon-text-red { font-size: 1.4rem; }
+            .pricing-main-title { font-size: 1.8rem; }
+            .filter-options-masonry-grid { grid-template-columns: repeat(2, 1fr); }
+            .app-glass-container { padding: 16px; }
+            .studio-capture-control-bar { flex-direction: column; align-items: stretch; }
+            .studio-3strip-card-visual { width: 100%; max-width: 220px; }
+            .portfolio-landing-hero { padding: 40px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-backdrop-wrapper">
+        <div class="animated-fluid-orb orb-purple"></div>
+        <div class="animated-fluid-orb orb-cyan"></div>
+
+        <section class="portfolio-landing-hero" id="portfolioLandingSection">
+            <div class="hero-glow-statement animate-fade-in-up">
+                <h1 class="neon-text-white">Fullstack Vibe Coding</h1>
+                <h2 class="neon-text-red">Afgan Naedbo</h2>
+                <p class="hero-subtitle-flux">Premium Photo Booth Studio Engine & Luxury High-Fidelity Customization Workspace.</p>
+                
+                <div class="scroll-down-indicator">
+                    <span class="mouse-wheel"></span>
+                    <p>Scroll ke bawah untuk paket payment</p>
+                </div>
+            </div>
+
+            <div class="pricing-glass-structure">
+                <div class="pricing-header">
+                    <span class="pricing-tag">STUDIO ACCESS TIME</span>
+                    <h3 class="pricing-main-title">Pilih Durasi Sesi Cetak Foto</h3>
+                    <p class="pricing-subtitle">Dapatkan akses penuh ke dalam core engine kamera, filter estetik, dan premium layout frame.</p>
+                </div>
+
+                <div class="pricing-cards-grid">
+                    <div class="glass-price-card scroll-reveal-card">
+                        <div class="price-header-node">
+                            <span class="tier-name">BRONZE VIBE</span>
+                            <div class="price-amount-display">
+                                <span class="currency">$</span>
+                                <span class="amount">1</span>
+                            </div>
+                        </div>
+                        <div class="price-features-list">
+                            <div class="feature-item">⏱️ <strong>6 MINUTES</strong> Sesi Akses</div>
+                            <div class="feature-item">📸 Snapshot Kamera Tanpa Batas</div>
+                            <div class="feature-item">🎨 Akses Core Filter Engine</div>
+                            <div class="feature-item">💾 Render Ekspor File 3-Strip</div>
+                        </div>
+                        <button type="button" class="btn-purchase-glass target-trigger-app" data-duration="6">Beli & Masuk Studio</button>
+                    </div>
+
+                    <div class="glass-price-card featured scroll-reveal-card">
+                        <div class="badge-popular">BEST CHOICE</div>
+                        <div class="price-header-node">
+                            <span class="tier-name">SILVER VIBE</span>
+                            <div class="price-amount-display">
+                                <span class="currency">$</span>
+                                <span class="amount">2</span>
+                            </div>
+                        </div>
+                        <div class="price-features-list">
+                            <div class="feature-item">⏱️ <strong>15 MINUTES</strong> Sesi Akses</div>
+                            <div class="feature-item">📸 Snapshot Kamera Tanpa Batas</div>
+                            <div class="feature-item">🎨 Akses Semua Filter VIP & Bingkai</div>
+                            <div class="feature-item">💾 Render Ekspor File Kualitas Tinggi</div>
+                            <div class="feature-item">🚀 Prioritas Cloud Processing</div>
+                        </div>
+                        <button type="button" class="btn-purchase-glass target-trigger-app" data-duration="15">Beli & Masuk Studio</button>
+                    </div>
+
+                    <div class="glass-price-card scroll-reveal-card">
+                        <div class="price-header-node">
+                            <span class="tier-name">GOLDEN VIBE</span>
+                            <div class="price-amount-display">
+                                <span class="currency">$</span>
+                                <span class="amount">3</span>
+                            </div>
+                        </div>
+                        <div class="price-features-list">
+                            <div class="feature-item">⏱️ <strong>20 MINUTES</strong> Sesi Akses</div>
+                            <div class="feature-item">📸 Snapshot Kamera Tanpa Batas</div>
+                            <div class="feature-item">🎨 Akses Custom Typography Eksklusif</div>
+                            <div class="feature-item">💾 Render Ekspor File Kualitas Tinggi</div>
+                            <div class="feature-item">🔒 Penyimpanan Film Roll Lokal Aman</div>
+                        </div>
+                        <button type="button" class="btn-purchase-glass target-trigger-app" data-duration="20">Beli & Masuk Studio</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <main class="main-application-layer hidden" id="mainApplicationLayer">
+            <div class="app-glass-container">
+                <header class="studio-navigation-header">
+                    <div class="studio-logo-area">
+                        <div class="studio-logo-indicator">
+                            <div class="pulse-ring"></div>
+                            <div class="core-dot"></div>
+                        </div>
+                        <div class="studio-logo-text">
+                            <h2>VIBE STUDIO<span class="badge-edition">PRO</span></h2>
+                        </div>
+                    </div>
+                    <div class="header-action-aside">
+                        <button type="button" class="btn-nav-back" id="btnExitStudio">Keluar Studio</button>
+                    </div>
+                </header>
+
+                <div class="studio-workspace-grid">
+                    <section class="studio-viewport-card">
+                        <div class="viewport-header-meta">
+                            <div class="status-badge-container live" id="statusBadgeCam">
+                                <div class="live-dot-blink"></div>
+                                <span id="statusCamText">LIVE HARDWARE FEED</span>
+                            </div>
+                            <div class="resolution-counter">1080P ASPECT 1:1</div>
+                        </div>
+
+                        <div class="studio-media-screen-wrapper">
+                            <video class="camera-feed mirror-mode filter-normal" id="videoHardwareEngine" autoplay playsinline></video>
+                            <div class="studio-flash-overlay-effect" id="flashOverlayEffect"></div>
+                            <div class="studio-countdown-overlay-layer" id="countdownOverlayLayer">
+                                <div class="studio-countdown-digit" id="countdownDigitNode">3</div>
+                            </div>
+                            <div class="studio-grid-guide-lines">
+                                <div class="guide-line horiz-line-1"></div>
+                                <div class="guide-line horiz-line-2"></div>
+                                <div class="guide-line vert-line-1"></div>
+                                <div class="guide-line vert-line-2"></div>
+                            </div>
+                        </div>
+
+                        <div class="studio-system-banner-alert">
+                            <p class="banner-text-message" id="systemBannerText">Kamera siap dikendalikan. Atur timer lalu klik ambil jepretan foto!</p>
+                        </div>
+
+                        <div class="studio-capture-control-bar">
+                            <div class="timer-config-input-group">
+                                <span class="control-label">⏳ TIMER DELAY</span>
+                                <select class="glass-dropdown-select" id="selectCaptureTimer">
+                                    <option value="0">INSTANT SNAP</option>
+                                    <option value="3" selected>3 DETIK</option>
+                                    <option value="5">5 DETIK</option>
+                                </select>
+                            </div>
+                            <div class="trigger-buttons-flex-row">
+                                <button type="button" class="btn-core-trigger btn-capture-action" id="btnCaptureAction">📸 AMBIL FOTO</button>
+                                <button type="button" class="btn-core-trigger btn-retake-action hidden" id="btnResetPhotos">🔄 ULANG SESI</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="studio-column-right editing-locked" id="studioColumnRight">
+                        <div class="editor-lock-overlay" id="editorLockOverlay">
+                            <div class="lock-card-message">
+                                <div class="lock-icon-animation">🔒</div>
+                                <h4>Editor Dikunci</h4>
+                                <p>Selesaikan pengambilan 3 jepretan foto terlebih dahulu untuk membuka akses penuh modifikasi warna, teks, font, dan bingkai estetik.</p>
+                            </div>
+                        </div>
+
+                        <nav class="editor-tabs-navigation-bar">
+                            <button type="button" class="editor-tab-link active" data-target="tabFilterNode">🎨 FILTER</button>
+                            <button type="button" class="editor-tab-link" data-target="tabFrameNode">🖼️ BINGKAI</button>
+                            <button type="button" class="editor-tab-link" data-target="tabTextNode">✍️ TEKS & FONT</button>
+                        </nav>
+
+                        <div class="editor-tab-content-panel active" id="tabFilterNode">
+                            <h3 class="panel-section-main-title">Preset Filter Seni</h3>
+                            <p class="panel-section-subtitle">Pilih warna atmosfer instan untuk mengekspresikan karakter foto Anda.</p>
+                            
+                            <div class="filter-options-masonry-grid">
+                                <div class="filter-preset-card active" data-filter="normal">
+                                    <div class="filter-mini-thumb"></div>
+                                    <span class="filter-title-label">NORMAL</span>
+                                </div>
+                                <div class="filter-preset-card" data-filter="retro">
+                                    <div class="filter-mini-thumb" style="filter: sepia(0.6);"></div>
+                                    <span class="filter-title-label">RETRO VIBE</span>
+                                </div>
+                                <div class="filter-preset-card" data-filter="noir">
+                                    <div class="filter-mini-thumb" style="filter: grayscale(1);"></div>
+                                    <span class="filter-title-label">NOIR GLAM</span>
+                                </div>
+                                <div class="filter-preset-card" data-filter="warm">
+                                    <div class="filter-mini-thumb" style="filter: saturate(1.6) sepia(0.2);"></div>
+                                    <span class="filter-title-label">WARM SUN</span>
+                                </div>
+                                <div class="filter-preset-card" data-filter="cyber">
+                                    <div class="filter-mini-thumb" style="filter: brightness(0.8) saturate(1.4);"></div>
+                                    <span class="filter-title-label">CYBER STYLE</span>
+                                </div>
+                                <div class="filter-preset-card" data-filter="faded">
+                                    <div class="filter-mini-thumb" style="filter: contrast(0.8) opacity(0.8);"></div>
+                                    <span class="filter-title-label">FADED CHILL</span>
+                                </div>
+                            </div>
+
+                            <div class="manual-adjustment-sliders-block">
+                                <h4 class="block-inner-title">🎛️ KALIBRASI MANUAL</h4>
+                                <div class="slider-control-item">
+                                    <div class="slider-label-row"><span>Kecerahan (Brightness)</span><span class="slider-value-badge" id="valBright">100%</span></div>
+                                    <input type="range" class="glass-input-range slider-hardware-tuner" id="inputBright" min="50" max="150" value="100">
+                                </div>
+                                <div class="slider-control-item">
+                                    <div class="slider-label-row"><span>Kontras (Contrast)</span><span class="slider-value-badge" id="valContrast">100%</span></div>
+                                    <input type="range" class="glass-input-range slider-hardware-tuner" id="inputContrast" min="50" max="150" value="100">
+                                </div>
+                                <div class="slider-control-item">
+                                    <div class="slider-label-row"><span>Saturasi (Saturate)</span><span class="slider-value-badge" id="valSaturate">100%</span></div>
+                                    <input type="range" class="glass-input-range slider-hardware-tuner" id="inputSaturate" min="0" max="200" value="100">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="editor-tab-content-panel" id="tabFrameNode">
+                            <h3 class="panel-section-main-title">Gaya Desain Bingkai</h3>
+                            <p class="panel-section-subtitle">Sesuaikan margins potongan strip vertikal berdasarkan tema estetik.</p>
+                            
+                            <div class="frame-style-options-stack">
+                                <div class="frame-item-card active" data-frame="polaroid">
+                                    <div class="frame-shape-sample sample-polaroid"></div>
+                                    <div class="frame-text-meta">
+                                        <span class="frame-headline">CLASSIC POLAROID</span>
+                                        <span class="frame-subline">Potongan bawah tebal bergaya memori fisik retro.</span>
+                                    </div>
+                                </div>
+                                <div class="frame-item-card" data-frame="modern">
+                                    <div class="frame-shape-sample sample-modern"></div>
+                                    <div class="frame-text-meta">
+                                        <span class="frame-headline">MODERN MINIMALIST</span>
+                                        <span class="frame-subline">Ketebalan presisi seimbang yang bersih dan kekinian.</span>
+                                    </div>
+                                </div>
+                                <div class="frame-item-card" data-frame="cyber">
+                                    <div class="frame-shape-sample sample-cyber"></div>
+                                    <div class="frame-text-meta">
+                                        <span class="frame-headline">GLASS CONTEMPORARY</span>
+                                        <span class="frame-subline">Gaya monokrom gelap eksklusif arsitektur cyber.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="manual-adjustment-sliders-block">
+                                <h4 class="block-inner-title">🎨 PALET WARNA DASAR BINGKAI</h4>
+                                <div class="palette-swatch-flex-row">
+                                    <div class="swatch-node active" style="background-color: #ffffff;" data-color="#ffffff"></div>
+                                    <div class="swatch-node" style="background-color: #111111;" data-color="#111111"></div>
+                                    <div class="swatch-node" style="background-color: #f48fb1;" data-color="#f48fb1"></div>
+                                    <div class="swatch-node" style="background-color: #81d4fa;" data-color="#81d4fa"></div>
+                                    <div class="swatch-node" style="background-color: #b39ddb;" data-color="#b39ddb"></div>
+                                    
+                                    <label class="swatch-node-custom-input">
+                                        <input type="color" id="inputCustomColorFrame" value="#ffffff">
+                                        <span>KUSTOM</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="editor-tab-content-panel" id="tabTextNode">
+                            <h3 class="panel-section-main-title">Tipografi Caption</h3>
+                            <p class="panel-section-subtitle">Suntikkan pesan kenangan, tanggal, atau kutipan kata bijak di dasar strip.</p>
+                            
+                            <div class="input-text-container">
+                                <label class="control-label">📝 KATA CAPTION STRIP</label>
+                                <input type="text" id="inputCaptionTextEngine" maxlength="32" placeholder="Tulis kenangan hari ini...">
+                                <div class="counter-label-wrapper">
+                                    <span class="counter-text" id="textCharCounter">0 / 32 Karakter</span>
+                                </div>
+                            </div>
+
+                            <h4 class="block-inner-title">🔤 PILIHAN GAYA FONT</h4>
+                            <div class="font-selection-vertical-list">
+                                <div class="font-row-card active" data-font="typewriter">
+                                    <div class="font-sample-preview font-style-typewriter">Aa</div>
+                                    <span class="font-title-name">Courier Typewriter (Retro)</span>
+                                </div>
+                                <div class="font-row-card" data-font="cyber">
+                                    <div class="font-sample-preview font-style-cyber">Aa</div>
+                                    <span class="font-title-name">Space Grotesk (Tech Future)</span>
+                                </div>
+                                <div class="font-row-card" data-font="modern">
+                                    <div class="font-sample-preview font-style-modern">Aa</div>
+                                    <span class="font-title-name">Plus Jakarta Sans (Minimalis)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <section class="studio-output-preview-section hidden" id="studioOutputPreviewSection">
+                    <div class="fancy-section-divider">
+                        <div class="decor-line"></div>
+                        <h3 class="decor-title">PRINTS STRIP PREVIEW</h3>
+                        <div class="decor-line"></div>
+                    </div>
+
+                    <div class="output-preview-workspace-layout">
+                        <div class="strip-render-frame-container">
+                            <div class="studio-3strip-card-visual" id="studio3StripCardVisual">
+                                <div class="strip-photo-item"><img class="img-strip-node filter-normal" id="imgNode1" src="" alt="Snapshot 1"></div>
+                                <div class="strip-photo-item"><img class="img-strip-node filter-normal" id="imgNode2" src="" alt="Snapshot 2"></div>
+                                <div class="strip-photo-item"><img class="img-strip-node filter-normal" id="imgNode3" src="" alt="Snapshot 3"></div>
+                                <div class="strip-card-caption-text-node" id="stripCardCaptionTextNode">VIBE SHOT 2026</div>
+                            </div>
+                        </div>
+
+                        <div class="export-management-card-glass">
+                            <h3 class="export-card-title">Cetak Hasil Digital</h3>
+                            <p class="export-card-desc">Konfigurasi komposisi kustomisasi Anda sudah tertanam utuh secara presisi. Ekspor sekarang menjadi file PNG beresolusi tinggi yang siap cetak fisik atau dibagikan ke media sosial.</p>
+                            
+                            <div class="export-buttons-interaction-stack">
+                                <button type="button" class="btn-action-export btn-download-color" id="btnDownloadPNG">💾 DOWNLOAD HIGH-RES PNG</button>
+                                <button type="button" class="btn-action-export btn-share-color" id="btnShareNative">🔗 SHARE INTERACTIVE LINK</button>
+                            </div>
+
+                            <div class="event-tip-notice-box">
+                                <p class="notice-paragraph">💡 <strong>Tips Juara Vibe Coding:</strong> Desain layout ini dikonstruksi secara dinamis menggunakan penggabungan algoritma HTML5 Canvas API untuk menjamin ketajaman piksel hasil cetak.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <footer class="studio-gallery-footer-section">
+                    <div class="gallery-title-header-row">
+                        <h4 class="gallery-main-title-label">🎞️ ROLL FILM PORTABEL ANDA (RIWAYAT LOKAL)</h4>
+                        <button type="button" class="btn-clear-all-gallery" id="btnClearAllGallery">BERSIHKAN RIWAYAT</button>
+                    </div>
+
+                    <div class="gallery-horizontal-scroll-track" id="galleryHorizontalScrollTrack">
+                        <div class="gallery-state-empty" id="galleryStateEmpty">
+                            <p class="empty-state-message">Belum ada strip foto yang tersimpan di memori browser lokal perangkat ini.</p>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <canvas id="hiddenCompositorCanvas" width="560" height="1400" class="hidden"></canvas>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            let localMediaStream = null;
+            let arrayCapturedBase64Photos = [];
+            const targetTotalPhotos = 3;
+            let activeSelectedPresetFilter = 'normal';
+            let activeSelectedFrameStyle = 'polaroid';
+            let activeSelectedColorHex = '#ffffff';
+            let activeSelectedFontFamily = 'typewriter';
+            
+            const portfolioLandingSection = document.getElementById('portfolioLandingSection');
+            const mainApplicationLayer = document.getElementById('mainApplicationLayer');
+            const videoHardwareEngine = document.getElementById('videoHardwareEngine');
+            const selectCaptureTimer = document.getElementById('selectCaptureTimer');
+            const btnCaptureAction = document.getElementById('btnCaptureAction');
+            const btnResetPhotos = document.getElementById('btnResetPhotos');
+            const countdownOverlayLayer = document.getElementById('countdownOverlayLayer');
+            const countdownDigitNode = document.getElementById('countdownDigitNode');
+            const flashOverlayEffect = document.getElementById('flashOverlayEffect');
+            const systemBannerText = document.getElementById('systemBannerText');
+            const studioColumnRight = document.getElementById('studioColumnRight');
+            const editorLockOverlay = document.getElementById('editorLockOverlay');
+            const studioOutputPreviewSection = document.getElementById('studioOutputPreviewSection');
+            
+            const imgNode1 = document.getElementById('imgNode1');
+            const imgNode2 = document.getElementById('imgNode2');
+            const imgNode3 = document.getElementById('imgNode3');
+            const stripCardVisual = document.getElementById('studio3StripCardVisual');
+            const stripCardCaptionTextNode = document.getElementById('stripCardCaptionTextNode');
+            
+            const inputCaptionTextEngine = document.getElementById('inputCaptionTextEngine');
+            const textCharCounter = document.getElementById('textCharCounter');
+            const inputCustomColorFrame = document.getElementById('inputCustomColorFrame');
+            
+            const inputBright = document.getElementById('inputBright');
+            const inputContrast = document.getElementById('inputContrast');
+            const inputSaturate = document.getElementById('inputSaturate');
+            const valBright = document.getElementById('valBright');
+            const valContrast = document.getElementById('valContrast');
+            const valSaturate = document.getElementById('valSaturate');
+            
+            const configRevealOptions = { threshold: 0.1, rootMargin: "0px 0px -20px 0px" };
+            const cardScrollObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, configRevealOptions);
+            
+            document.querySelectorAll('.scroll-reveal-card').forEach(card => cardScrollObserver.observe(card));
+
+            document.querySelectorAll('.target-trigger-app').forEach(button => {
+                button.addEventListener('click', () => {
+                    const durationValue = button.getAttribute('data-duration');
+                    systemBannerText.innerText = `Sesi ${durationValue} Menit Aktif! Silakan ambil 3 jepretan foto terbaik Anda.`;
+                    
+                    portfolioLandingSection.classList.add('hidden');
+                    mainApplicationLayer.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    
+                    bootUpHardwareCameraStream();
+                    renderLocalRollFilmHistory();
+                });
+            });
+
+            document.getElementById('btnExitStudio').addEventListener('click', () => {
+                killActiveCameraHardwareStream();
+                mainApplicationLayer.classList.add('hidden');
+                portfolioLandingSection.classList.remove('hidden');
+                resetCoreCaptureSessionState();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            async function bootUpHardwareCameraStream() {
+                try {
+                    localMediaStream = await navigator.mediaDevices.getUserMedia({
+                        video: { width: { ideal: 1080 }, height: { ideal: 1080 }, aspectRatio: 1 },
+                        audio: false
+                    });
+                    videoHardwareEngine.srcObject = localMediaStream;
+                    document.getElementById('statusBadgeCam').classList.add('live');
+                    document.getElementById('statusCamText').innerText = "HARDWARE LIVESTREAMING";
+                } catch (error) {
+                    console.error("Gagal mendeteksi kamera hardware web:", error);
+                    systemBannerText.innerText = "⚠️ Gagal mengakses kamera. Pastikan izin kamera di browser diberikan.";
+                }
+            }
+
+            function killActiveCameraHardwareStream() {
+                if (localMediaStream) {
+                    localMediaStream.getTracks().forEach(track => track.stop());
+                    localMediaStream = null;
+                }
+                document.getElementById('statusBadgeCam').classList.remove('live');
+                document.getElementById('statusCamText').innerText = "HARDWARE DISCONNECTED";
+            }
+
+            btnCaptureAction.addEventListener('click', () => {
+                if (arrayCapturedBase64Photos.length >= targetTotalPhotos) return;
+                
+                const delaySeconds = parseInt(selectCaptureTimer.value);
+                btnCaptureAction.disabled = true;
+                
+                if (delaySeconds > 0) {
+                    executeCountdownTimerSequence(delaySeconds, () => {
+                        captureSingleFrameToMemory();
+                    });
+                } else {
+                    captureSingleFrameToMemory();
+                }
+            });
+
+            function executeCountdownTimerSequence(seconds, callback) {
+                countdownOverlayLayer.style.display = 'flex';
+                let remainingTime = seconds;
+                countdownDigitNode.innerText = remainingTime;
+                
+                const intervalId = setInterval(() => {
+                    remainingTime--;
+                    if (remainingTime <= 0) {
+                        clearInterval(intervalId);
+                        countdownOverlayLayer.style.display = 'none';
+                        callback();
+                    } else {
+                        countdownDigitNode.innerText = remainingTime;
+                    }
+                }, 1000);
+            }
+
+            function captureSingleFrameToMemory() {
+                flashOverlayEffect.style.opacity = '1';
+                setTimeout(() => { flashOverlayEffect.style.opacity = '0'; }, 100);
+
+                const helperCanvas = document.createElement('canvas');
+                helperCanvas.width = videoHardwareEngine.videoWidth || 1080;
+                helperCanvas.height = videoHardwareEngine.videoHeight || 1080;
+                const ctx = helperCanvas.getContext('2d');
+                
+                ctx.translate(helperCanvas.width, 0);
+                ctx.scale(-1, 1);
+                ctx.drawImage(videoHardwareEngine, 0, 0, helperCanvas.width, helperCanvas.height);
+                
+                const generatedBase64 = helperCanvas.toDataURL('image/jpeg', 0.92);
+                arrayCapturedBase64Photos.push(generatedBase64);
+                
+                systemBannerText.innerText = `Sukses mengambil foto (${arrayCapturedBase64Photos.length} / ${targetTotalPhotos}).`;
+
+                if (arrayCapturedBase64Photos.length >= targetTotalPhotos) {
+                    btnCaptureAction.classList.add('hidden');
+                    btnResetPhotos.classList.remove('hidden');
+                    unlockEditorCustomizationPanel();
+                } else {
+                    btnCaptureAction.disabled = false;
+                }
+            }
+
+            btnResetPhotos.addEventListener('click', () => {
+                resetCoreCaptureSessionState();
+                btnCaptureAction.disabled = false;
+                btnCaptureAction.classList.remove('hidden');
+                btnResetPhotos.classList.add('hidden');
+            });
+
+            function resetCoreCaptureSessionState() {
+                arrayCapturedBase64Photos = [];
+                studioColumnRight.classList.add('editing-locked');
+                editorLockOverlay.style.display = 'flex';
+                studioOutputPreviewSection.classList.add('hidden');
+                systemBannerText.innerText = "Sesi diulang. Silakan kumpulkan kembali 3 jepretan terbaik Anda.";
+            }
+
+            function unlockEditorCustomizationPanel() {
+                studioColumnRight.classList.remove('editing-locked');
+                editorLockOverlay.style.display = 'none';
+                
+                imgNode1.src = arrayCapturedBase64Photos[0];
+                imgNode2.src = arrayCapturedBase64Photos[1];
+                imgNode3.src = arrayCapturedBase64Photos[2];
+                
+                studioOutputPreviewSection.classList.remove('hidden');
+                executeLiveSynchronizeEditorDOM();
+                
+                setTimeout(() => {
+                    studioOutputPreviewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            }
+
+            document.querySelectorAll('.editor-tab-link').forEach(tabButton => {
+                tabButton.addEventListener('click', () => {
+                    document.querySelectorAll('.editor-tab-link').forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.editor-tab-content-panel').forEach(p => p.classList.remove('active'));
+                    
+                    tabButton.classList.add('active');
+                    document.getElementById(tabButton.getAttribute('data-target')).classList.add('active');
+                });
+            });
+
+            document.querySelectorAll('.filter-preset-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-preset-card').forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+                    activeSelectedPresetFilter = card.getAttribute('data-filter');
+                    executeLiveSynchronizeEditorDOM();
+                });
+            });
+
+            const triggerSliderRefresh = () => {
+                valBright.innerText = `${inputBright.value}%`;
+                valContrast.innerText = `${inputContrast.value}%`;
+                valSaturate.innerText = `${inputSaturate.value}%`;
+                executeLiveSynchronizeEditorDOM();
+            };
+            inputBright.addEventListener('input', triggerSliderRefresh);
+            inputContrast.addEventListener('input', triggerSliderRefresh);
+            inputSaturate.addEventListener('input', triggerSliderRefresh);
+
+            document.querySelectorAll('.frame-item-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    document.querySelectorAll('.frame-item-card').forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+                    activeSelectedFrameStyle = card.getAttribute('data-frame');
+                    executeLiveSynchronizeEditorDOM();
+                });
+            });
+
+            document.querySelectorAll('.swatch-node').forEach(node => {
+                node.addEventListener('click', () => {
+                    document.querySelectorAll('.swatch-node').forEach(n => n.classList.remove('active'));
+                    node.classList.add('active');
+                    activeSelectedColorHex = node.getAttribute('data-color');
+                    executeLiveSynchronizeEditorDOM();
+                });
+            });
+
+            inputCustomColorFrame.addEventListener('input', (e) => {
+                document.querySelectorAll('.swatch-node').forEach(n => n.classList.remove('active'));
+                activeSelectedColorHex = e.target.value;
+                executeLiveSynchronizeEditorDOM();
+            });
+
+            inputCaptionTextEngine.addEventListener('input', (e) => {
+                const textLength = e.target.value.length;
+                textCharCounter.innerText = `${textLength} / 32 Karakter`;
+                stripCardCaptionTextNode.innerText = e.target.value || "VIBE SHOT 2026";
+            });
+
+            document.querySelectorAll('.font-row-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    document.querySelectorAll('.font-row-card').forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+                    activeSelectedFontFamily = card.getAttribute('data-font');
+                    executeLiveSynchronizeEditorDOM();
+                });
+            });
+
+            function executeLiveSynchronizeEditorDOM() {
+                const filterClassString = `filter-${activeSelectedPresetFilter}`;
+                
+                videoHardwareEngine.className = 'camera-feed mirror-mode';
+                document.querySelectorAll('.img-strip-node').forEach(img => {
+                    img.className = 'img-strip-node';
+                    img.classList.add(filterClassString);
+                    img.style.filter = `brightness(${inputBright.value}%) contrast(${inputContrast.value}%) saturate(${inputSaturate.value}%)`;
+                });
+                
+                videoHardwareEngine.classList.add(filterClassString);
+                videoHardwareEngine.style.filter = `brightness(${inputBright.value}%) contrast(${inputContrast.value}%) saturate(${inputSaturate.value}%)`;
+
+                if (activeSelectedFrameStyle === 'cyber') {
+                    stripCardVisual.style.backgroundColor = "#06070a";
+                    stripCardVisual.style.border = `1px solid rgba(255, 255, 255, 0.2)`;
+                } else {
+                    stripCardVisual.style.backgroundColor = activeSelectedColorHex;
+                    stripCardVisual.style.border = "none";
+                }
+                
+                if (activeSelectedFrameStyle === 'polaroid') {
+                    stripCardVisual.style.padding = "16px 16px 50px 16px";
+                } else if (activeSelectedFrameStyle === 'modern' || activeSelectedFrameStyle === 'cyber') {
+                    stripCardVisual.style.padding = "16px";
+                }
+
+                stripCardCaptionTextNode.className = "strip-card-caption-text-node";
+                if (activeSelectedFontFamily === 'typewriter') {
+                    stripCardCaptionTextNode.classList.add('font-style-typewriter');
+                    stripCardCaptionTextNode.style.color = (activeSelectedFrameStyle === 'cyber') ? '#ffffff' : '#111111';
+                } else if (activeSelectedFontFamily === 'cyber') {
+                    stripCardCaptionTextNode.classList.add('font-style-cyber');
+                    stripCardCaptionTextNode.style.color = (activeSelectedFrameStyle === 'cyber') ? '#ffffff' : '#111111';
+                } else if (activeSelectedFontFamily === 'modern') {
+                    stripCardCaptionTextNode.classList.add('font-style-modern');
+                    stripCardCaptionTextNode.style.color = (activeSelectedFrameStyle === 'cyber') ? '#ffffff' : '#111111';
+                }
+            }
+
+            document.getElementById('btnDownloadPNG').addEventListener('click', () => {
+                const compileCanvas = document.getElementById('hiddenCompositorCanvas');
+                const ctx = compileCanvas.getContext('2d');
+                
+                const canvasW = compileCanvas.width;
+                const canvasH = compileCanvas.height;
+                
+                ctx.fillStyle = (activeSelectedFrameStyle === 'cyber') ? '#06070a' : activeSelectedColorHex;
+                ctx.fillRect(0, 0, canvasW, canvasH);
+                
+                if (activeSelectedFrameStyle === 'cyber') {
+                    ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(1, 1, canvasW - 2, canvasH - 2);
+                }
+
+                const innerMargin = 32;
+                const imageWidth = canvasW - (innerMargin * 2);
+                const imageHeight = imageWidth;
+                const gapBetweenImages = 24;
+                
+                const loadedImagesPromises = arrayCapturedBase64Photos.map((base64, index) => {
+                    return new Promise((resolve) => {
+                        const img = new Image();
+                        img.onload = () => {
+                            const topY = innerMargin + (index * (imageHeight + gapBetweenImages));
+                            
+                            ctx.save();
+                            let filterString = `brightness(${inputBright.value}%) contrast(${inputContrast.value}%) saturate(${inputSaturate.value}%)`;
+                            if (activeSelectedPresetFilter === 'retro') filterString += ' sepia(40%)';
+                            if (activeSelectedPresetFilter === 'noir') filterString += ' grayscale(100%) contrast(120%)';
+                            if (activeSelectedPresetFilter === 'cyber') filterString += ' contrast(110%) saturate(130%)';
+                            if (activeSelectedPresetFilter === 'faded') filterString += ' contrast(90%) saturate(80%)';
+                            
+                            ctx.filter = filterString;
+                            ctx.drawImage(img, innerMargin, topY, imageWidth, imageHeight);
+                            ctx.restore();
+                            
+                            resolve();
+                        };
+                        img.src = base64;
+                    });
+                });
+
+                Promise.all(loadedImagesPromises).then(() => {
+                    const captionTextValue = inputCaptionTextEngine.value || "VIBE SHOT 2026";
+                    ctx.fillStyle = (activeSelectedFrameStyle === 'cyber') ? '#ffffff' : '#111111';
+                    ctx.textAlign = 'center';
+                    
+                    if (activeSelectedFontFamily === 'typewriter') ctx.font = "bold 30px 'Courier New', monospace";
+                    else if (activeSelectedFontFamily === 'cyber') ctx.font = "bold 30px 'Space Grotesk', sans-serif";
+                    else ctx.font = "bold 30px 'Plus Jakarta Sans', sans-serif";
+                    
+                    const textY = canvasH - 65;
+                    ctx.fillText(captionTextValue, canvasW / 2, textY);
+                    
+                    const finalExportDataUrl = compileCanvas.toDataURL('image/png');
+                    
+                    saveStripToLocalRollFilm(finalExportDataUrl);
+                    
+                    const triggerAnchor = document.createElement('a');
+                    triggerAnchor.download = `vibe-studio-strip-${Date.now()}.png`;
+                    triggerAnchor.href = finalExportDataUrl;
+                    triggerAnchor.click();
+                });
+            });
+
+            function saveStripToLocalRollFilm(dataUrl) {
+                let currentHistoryList = JSON.parse(localStorage.getItem('vibe_booth_history') || '[]');
+                currentHistoryList.unshift(dataUrl);
+                if (currentHistoryList.length > 12) currentHistoryList.pop();
+                localStorage.setItem('vibe_booth_history', JSON.stringify(currentHistoryList));
+                renderLocalRollFilmHistory();
+            }
+
+            function renderLocalRollFilmHistory() {
+                const trackScrollNode = document.getElementById('galleryHorizontalScrollTrack');
+                let currentHistoryList = JSON.parse(localStorage.getItem('vibe_booth_history') || '[]');
+                
+                trackScrollNode.innerHTML = '';
+                
+                if (currentHistoryList.length === 0) {
+                    trackScrollNode.innerHTML = `
+                        <div class="gallery-state-empty">
+                            <p class="empty-state-message">Belum ada strip foto yang tersimpan di memori browser lokal perangkat ini.</p>
+                        </div>`;
+                    return;
+                }
+                
+                currentHistoryList.forEach(itemDataUrl => {
+                    const cardNode = document.createElement('div');
+                    cardNode.className = 'gallery-item-node-card';
+                    cardNode.innerHTML = `<img src="${itemDataUrl}" alt="History Strip">`;
+                    
+                    cardNode.addEventListener('click', () => {
+                        const triggerLink = document.createElement('a');
+                        triggerLink.download = `vibe-historic-strip-${Date.now()}.png`;
+                        triggerLink.href = itemDataUrl;
+                        triggerLink.click();
+                    });
+                    
+                    trackScrollNode.appendChild(cardNode);
+                });
+            }
+
+            document.getElementById('btnClearAllGallery').addEventListener('click', () => {
+                if(confirm("Apakah Anda yakin ingin menghapus seluruh riwayat gulungan film lokal di perangkat ini?")) {
+                    localStorage.removeItem('vibe_booth_history');
+                    renderLocalRollFilmHistory();
+                }
+            });
+
+            document.getElementById('btnShareNative')?.addEventListener('click', () => {
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Premium Photo Booth - Fullstack Vibe Coding',
+                        text: 'Cek jepretan strip eksklusif saya dari Vibe Booth Studio!',
+                        url: window.location.href,
+                    }).catch(console.error);
+                } else {
+                    alert(`Tautan Aplikasi Berhasil Disalin: ${window.location.href}`);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
